@@ -209,11 +209,13 @@ class MealieClient:
         return Theme.from_json(response)
 
     async def get_recipes(
-        self, search: str | None = None, per_page: int = 50
+        self, search: str | None = None, per_page: int = 50, page: int | None = None
     ) -> RecipesResponse:
         """Get recipes."""
         params: dict[str, Any] = {}
         params["perPage"] = per_page
+        if page is not None:
+            params["page"] = page
         if search:
             params["search"] = search
         response = await self._get("api/recipes", params=params)
