@@ -271,7 +271,10 @@ async def test_theme(
         ({"search": "pasta"}, {"perPage": 50, "search": "pasta"}),
         ({"search": "pasta", "per_page": 20}, {"perPage": 20, "search": "pasta"}),
         ({"search": "pasta", "page": 2}, {"page": 2, "perPage": 50, "search": "pasta"}),
-        ({"search": "pasta", "per_page": 20, "page": 2}, {"page": 2, "perPage": 20, "search": "pasta"}),
+        (
+            {"search": "pasta", "per_page": 20, "page": 2},
+            {"page": 2, "perPage": 20, "search": "pasta"},
+        ),
     ],
 )
 async def test_recipes(
