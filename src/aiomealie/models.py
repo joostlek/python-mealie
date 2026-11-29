@@ -564,6 +564,10 @@ class Recipe(BaseRecipe):
 class RecipesResponse(DataClassORJSONMixin):
     """RecipesResponse model."""
 
+    page: int
+    per_page: int
+    total: int
+    total_pages: int
     items: list[BaseRecipe]
 
 
